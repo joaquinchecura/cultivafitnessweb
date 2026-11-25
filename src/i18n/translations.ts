@@ -4,6 +4,7 @@
 
 const es = {
   // ---------- Navbar ----------
+  'nav.totems': 'TOTEMS',
   'nav.manager': 'MANAGER',
   'nav.apps': 'Apps',
   'nav.resources': 'Recursos',
@@ -29,14 +30,14 @@ const es = {
 
   // ---------- Hero ----------
   'hero.label': 'PARA PROFESIONALES DE LA SALUD, EL FITNESS Y EL DEPORTE',
-  'hero.title': 'Tu gimnasio, tu consultorio o tu estudio,',
+  'hero.title': 'Tu consultorio, tu gimnasio o tu estudio,',
   'hero.titleAccent': 'en una sola app.',
   'hero.subtitle':
     'MANAGER organiza clientes, agenda, pagos y planes de entrenamiento, y le suma a cada uno un ecosistema de 12 apps para que sigan su progreso entre sesiones.',
   'hero.h1': 'Clientes, agenda y pagos',
-  'hero.h2': 'Rutinas y planes',
+  'hero.h2': 'Rutinas y planes con IA',
   'hero.h3': '12 apps para tus clientes',
-  'hero.ctaPrimary': 'Probar 14 días gratis',
+  'hero.ctaPrimary': 'Probar 30 días gratis',
   'hero.ctaPricing': 'Ver precios',
   'hero.ctaApps': 'Conocer las apps',
   'hero.trust1': 'Sin tarjeta de crédito',
@@ -44,7 +45,7 @@ const es = {
   'hero.trust3': 'Funciona en el celu, sin instalar',
   'hero.videoSoon': 'VIDEO DE MANAGER · PRÓXIMAMENTE',
   'hero.videoAria': 'Demostración de MANAGER',
-  'hero.waText': 'Hola! Quiero probar MANAGER gratis 14 días',
+  'hero.waText': 'Hola! Quiero probar MANAGER gratis 30 días',
 
   // ---------- Footer ----------
   'footer.ctaTitle': '¿Sos profesional de salud, fitness o deporte?',
@@ -103,8 +104,6 @@ const es = {
   'apps.biomatch.desc': 'Plataforma de examen biométrico que detecta puntos anatómicos en 3D para calcular ángulos, simetría y riesgos de ejecución en tiempo real.',
   'apps.supply.tag': 'NUTRICIÓN',
   'apps.supply.desc': 'Asistente de nutrición inteligente que combina registro diario de alimentos, planes personalizados, y recetas saludables en una experiencia motivadora.',
-  'apps.fitcheck.tag': 'EVALUACIÓN',
-  'apps.fitcheck.desc': 'Estación de evaluación física con pantalla táctil: movilidad, equilibrio, fuerza, cardio, composición corporal y cognitivo. Descubrí tu edad funcional y llevate tu informe en PDF.',
   'apps.reckon.tag': 'WELLNESS',
   'apps.reckon.desc': 'Plataforma inteligente que sintetiza evaluaciones de salud y datos biométricos para generar programas personalizados de acondicionamiento físico o rehabilitación.',
   'apps.neura.tag': 'NEUROCIENCIA',
@@ -185,6 +184,7 @@ export type TranslationKey = keyof typeof es;
 
 const en: Record<TranslationKey, string> = {
   // ---------- Navbar ----------
+  'nav.totems': 'TOTEMS',
   'nav.manager': 'MANAGER',
   'nav.apps': 'Apps',
   'nav.resources': 'Resources',
@@ -210,14 +210,14 @@ const en: Record<TranslationKey, string> = {
 
   // ---------- Hero ----------
   'hero.label': 'FOR HEALTH, FITNESS AND SPORTS PROFESSIONALS',
-  'hero.title': 'Your gym, your practice or your studio,',
+  'hero.title': 'Your practice, your gym or your studio,',
   'hero.titleAccent': 'in a single app.',
   'hero.subtitle':
     'MANAGER organizes clients, schedules, payments and training plans, and gives each client an ecosystem of 12 apps to track their progress between sessions.',
   'hero.h1': 'Clients, schedule and payments',
-  'hero.h2': 'Workouts and plans',
+  'hero.h2': 'Workouts and AI-powered plans',
   'hero.h3': '12 apps for your clients',
-  'hero.ctaPrimary': 'Try free for 14 days',
+  'hero.ctaPrimary': 'Try free for 30 days',
   'hero.ctaPricing': 'See pricing',
   'hero.ctaApps': 'Explore the apps',
   'hero.trust1': 'No credit card required',
@@ -225,7 +225,7 @@ const en: Record<TranslationKey, string> = {
   'hero.trust3': 'Works on your phone, no install',
   'hero.videoSoon': 'MANAGER VIDEO · COMING SOON',
   'hero.videoAria': 'MANAGER demo',
-  'hero.waText': "Hi! I'd like to try MANAGER free for 14 days",
+  'hero.waText': "Hi! I'd like to try MANAGER free for 30 days",
 
   // ---------- Footer ----------
   'footer.ctaTitle': 'Are you a health, fitness or sports professional?',
@@ -284,8 +284,6 @@ const en: Record<TranslationKey, string> = {
   'apps.biomatch.desc': 'Biometric assessment platform that detects anatomical points in 3D to calculate angles, symmetry and execution risks in real time.',
   'apps.supply.tag': 'NUTRITION',
   'apps.supply.desc': 'Smart nutrition assistant that combines daily food logging, personalized plans and healthy recipes in a motivating experience.',
-  'apps.fitcheck.tag': 'ASSESSMENT',
-  'apps.fitcheck.desc': 'Touchscreen physical assessment station: mobility, balance, strength, cardio, body composition and cognition. Discover your functional age and take your PDF report home.',
   'apps.reckon.tag': 'WELLNESS',
   'apps.reckon.desc': 'Smart platform that synthesizes health assessments and biometric data to generate personalized conditioning or rehabilitation programs.',
   'apps.neura.tag': 'NEUROSCIENCE',

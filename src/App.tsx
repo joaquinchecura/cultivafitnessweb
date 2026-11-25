@@ -9,6 +9,7 @@ const Subcategoria = lazy(() => import('./pages/Subcategoria'));
 const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const Precios = lazy(() => import('./pages/Precios'));
+const Totems = lazy(() => import('./pages/Totems'));
 const Desarrollo = lazy(() => import('./pages/Desarrollo'));
 const Privacidad = lazy(() => import('./pages/privacidad'));
 const Terminos = lazy(() => import('./pages/terminos'));
@@ -52,6 +53,7 @@ export default function App() {
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/precios" element={<Precios />} />
+          <Route path="/totems" element={<Totems />} />
           <Route path="/desarrollo" element={<Desarrollo />} />
           <Route path="/privacidad" element={<Privacidad />} />
           <Route path="/terminos" element={<Terminos />} />

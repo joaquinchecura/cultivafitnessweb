@@ -5,6 +5,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { waLink, type TranslationKey } from '../i18n/translations';
 
 const productLinks: { label: TranslationKey; href: string }[] = [
+  { label: 'nav.totems', href: '/totems' },
   { label: 'nav.manager', href: '#features' },
   { label: 'nav.apps', href: '#apps' },
   { label: 'nav.blog', href: '/blog' },
