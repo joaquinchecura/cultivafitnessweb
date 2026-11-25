@@ -253,11 +253,11 @@ const FAQS = [
   },
   {
     q: '¿Necesita conexión a internet?',
-    a: 'Las evaluaciones corren en el propio equipo. Para PDF por QR, actualizaciones y apps online conviene tener conexión. [DEFINIR: requisitos exactos]',
+    a: 'Las evaluaciones corren en el propio equipo. Para PDF por QR, actualizaciones y apps online conviene tener conexión.',
   },
   {
     q: '¿Qué pasa con los datos de las personas?',
-    a: 'Diseñamos las apps para guardar lo mínimo: por ejemplo, FITCHECK guarda los resultados solo en el equipo, y cada persona se lleva el suyo en PDF. [DEFINIR: política final antes de publicar]',
+    a: 'Diseñamos las apps para guardar lo mínimo: por ejemplo, FITCHECK guarda los resultados solo en el equipo, y cada persona se lleva el suyo en PDF.',
   },
   {
     q: '¿Puedo pedir una app propia en el tótem?',
