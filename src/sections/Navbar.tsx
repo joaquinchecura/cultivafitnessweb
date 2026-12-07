@@ -24,6 +24,8 @@ const THEMES = {
     langWrap: 'border-white/30',
     langActive: 'bg-white text-[#166534]',
     langIdle: 'text-white/80 hover:text-white',
+    bubble: 'bg-white/15 border-white/50 text-white hover:bg-white/25',
+    bubbleRing: 'border-white/60',
   },
   pastel: {
     bar: 'bg-[#DCFCE7] border-[#BBF7D0]',
@@ -36,29 +38,22 @@ const THEMES = {
     langWrap: 'border-[#14532d]/25',
     langActive: 'bg-[#166534] text-white',
     langIdle: 'text-[#052E16]/70 hover:text-[#052E16]',
+    bubble: 'bg-[#166534]/10 border-[#166534]/45 text-[#052E16] hover:bg-[#166534]/20',
+    bubbleRing: 'border-[#166534]/50',
   },
 } as const;
 
-type NavItem = { label: TranslationKey; href: string; isRoute?: boolean };
+type NavItem = { label: TranslationKey; href: string; isRoute?: boolean; highlight?: boolean };
 
-// Orden: TOTEMS · MANAGER · Apps · Recursos (Ejercicios, Blog, Comunidad) · Precios · Preguntas
-const mainLinksBefore: NavItem[] = [
+// Orden: TOTEMS · MANAGER · Apps · Desarrollo (destacado) · Preguntas · Precios
+const mainLinks: NavItem[] = [
   { label: 'nav.totems', href: '/totems', isRoute: true },
   { label: 'nav.manager', href: '#features' },
   { label: 'nav.apps', href: '#apps' },
-];
-const resourceLinks: NavItem[] = [
-  { label: 'nav.exercises', href: '/ejercicios', isRoute: true },
-  { label: 'nav.blog', href: '#blog' },
-  { label: 'nav.community', href: '#comunidad' },
-];
-const mainLinksAfter: NavItem[] = [
-  { label: 'nav.pricing', href: '/precios', isRoute: true },
-  { label: 'nav.custom', href: '/desarrollo', isRoute: true },
+  { label: 'nav.custom', href: '/desarrollo', isRoute: true, highlight: true },
   { label: 'nav.faq', href: '#faq' },                  // sección a crear, antes del footer
+  { label: 'nav.pricing', href: '/precios', isRoute: true },
 ];
-
-
 
 export function Navbar() {
   const th = THEMES[NAVBAR_THEME];
@@ -71,12 +66,9 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [ctaOpen, setCtaOpen] = useState(false);
-  const [resOpen, setResOpen] = useState(false);
 
   const ctaRef = useRef<HTMLDivElement>(null);
   const ctaButtonRef = useRef<HTMLButtonElement>(null);
-  const resRef = useRef<HTMLDivElement>(null);
-  const resButtonRef = useRef<HTMLButtonElement>(null);
   const hamburgerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -86,12 +78,11 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Cerrar los dropdowns (CTA / Recursos) al clickear afuera
+  // Cerrar el dropdown del CTA al clickear afuera
   useEffect(() => {
     const onClickOutside = (e: MouseEvent) => {
       const target = e.target as Node;
       if (ctaRef.current && !ctaRef.current.contains(target)) setCtaOpen(false);
-      if (resRef.current && !resRef.current.contains(target)) setResOpen(false);
     };
     document.addEventListener('mousedown', onClickOutside);
     return () => document.removeEventListener('mousedown', onClickOutside);
@@ -102,10 +93,7 @@ export function Navbar() {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
-      if (resOpen) {
-        setResOpen(false);
-        resButtonRef.current?.focus();
-      } else if (ctaOpen) {
+      if (ctaOpen) {
         setCtaOpen(false);
         ctaButtonRef.current?.focus();
       } else if (mobileOpen) {
@@ -115,11 +103,10 @@ export function Navbar() {
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [ctaOpen, resOpen, mobileOpen]);
+  }, [ctaOpen, mobileOpen]);
 
   const scrollTo = (href: string) => {
     setMobileOpen(false);
-    setResOpen(false);
     if (pathname !== '/') {
       // Estamos en otra página (ej: /precios): volvemos al home con el ancla
       navigate(`/${href}`);
@@ -144,8 +131,25 @@ export function Navbar() {
     if (pathname === '/') window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const desktopItem = (link: NavItem) =>
-    link.isRoute ? (
+  const desktopItem = (link: NavItem) => {
+    if (link.isRoute && link.highlight) {
+      // Burbuja: pastilla con borde + un aro que se expande y se desvanece, para llamar la atención
+      return (
+        <Link
+          key={link.href}
+          to={link.href}
+          className={`relative inline-flex items-center rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors duration-300 ${th.bubble}`}
+        >
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 rounded-full border-2 ${th.bubbleRing} motion-reduce:hidden`}
+            style={{ animation: 'nav-bubble 2.4s ease-out infinite' }}
+          />
+          <span className="relative">{t(link.label)}</span>
+        </Link>
+      );
+    }
+    return link.isRoute ? (
       <Link
         key={link.href}
         to={link.href}
@@ -162,9 +166,12 @@ export function Navbar() {
         {t(link.label)}
       </button>
     );
+  };
 
   const mobileItem = (link: NavItem, nested = false) => {
-    const cls = nested
+    const cls = link.highlight
+      ? 'relative self-start rounded-full border border-[#166534]/45 bg-[#166534]/10 px-5 py-1.5 text-lg font-semibold text-[#166534] hover:bg-[#166534]/20 transition-colors'
+      : nested
       ? 'text-cultiva-secondary text-base font-medium text-left hover:text-cultiva-green-dark transition-colors'
       : 'text-cultiva-text text-lg font-medium text-left hover:text-cultiva-green-dark transition-colors';
     return link.isRoute ? (
@@ -180,6 +187,7 @@ export function Navbar() {
 
   return (
     <>
+      <style>{`@keyframes nav-bubble { 0% { transform: scale(1); opacity: 0.8; } 70%, 100% { transform: scale(1.22, 1.7); opacity: 0; } }`}</style>
       <nav
         className={`fixed top-0 left-0 right-0 z-50 border-b transition-shadow duration-300 ${th.bar} ${
           scrolled ? 'shadow-[0_4px_20px_rgba(0,0,0,0.12)]' : ''
@@ -202,57 +210,7 @@ export function Navbar() {
 
           {/* Desktop: links + idioma + contacto + CTA */}
           <div className="hidden lg:flex items-center gap-4 xl:gap-6">
-            {mainLinksBefore.map(desktopItem)}
-
-            {/* Recursos (dropdown) */}
-            <div ref={resRef} className="relative">
-              <button
-                ref={resButtonRef}
-                onClick={() => setResOpen((v) => !v)}
-                aria-haspopup="menu"
-                aria-expanded={resOpen}
-                className={`${th.link} inline-flex items-center gap-1 text-sm font-medium transition-colors duration-300`}
-              >
-                {t('nav.resources')}
-                <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${resOpen ? 'rotate-180' : ''}`}
-                  aria-hidden="true"
-                />
-              </button>
-
-              {resOpen && (
-                <div
-                  role="menu"
-                  aria-label={t('nav.resources')}
-                  className="absolute left-0 top-[calc(100%+12px)] w-48 bg-cultiva-surface border border-cultiva-border rounded-2xl shadow-[0_12px_32px_rgba(0,0,0,0.12)] p-2"
-                >
-                  {resourceLinks.map((link) =>
-                    link.isRoute ? (
-                      <Link
-                        key={link.href}
-                        to={link.href}
-                        role="menuitem"
-                        onClick={() => setResOpen(false)}
-                        className="block px-3 py-2.5 rounded-xl text-sm text-cultiva-text hover:bg-cultiva-elevated transition-colors"
-                      >
-                        {t(link.label)}
-                      </Link>
-                    ) : (
-                      <button
-                        key={link.href}
-                        role="menuitem"
-                        onClick={() => scrollTo(link.href)}
-                        className="block w-full text-left px-3 py-2.5 rounded-xl text-sm text-cultiva-text hover:bg-cultiva-elevated transition-colors"
-                      >
-                        {t(link.label)}
-                      </button>
-                    )
-                  )}
-                </div>
-              )}
-            </div>
-
-            {mainLinksAfter.map(desktopItem)}
+            {mainLinks.map(desktopItem)}
 
             <div className={`flex items-center gap-4 ml-2 pl-4 border-l ${th.divider}`}>
               {/* Selector de idioma */}
@@ -373,17 +331,7 @@ export function Navbar() {
               </a>
             </div>
 
-            {mainLinksBefore.map((l) => mobileItem(l))}
-
-            {/* Recursos: grupo siempre desplegado en mobile */}
-            <div className="flex flex-col gap-3">
-              <span className="text-cultiva-text text-lg font-medium">{t('nav.resources')}</span>
-              <div className="flex flex-col gap-3 pl-4 border-l border-cultiva-border">
-                {resourceLinks.map((l) => mobileItem(l, true))}
-              </div>
-            </div>
-
-            {mainLinksAfter.map((l) => mobileItem(l))}
+            {mainLinks.map((l) => mobileItem(l))}
 
             {/* Idioma */}
             <div role="group" aria-label={t('nav.language')} className="flex items-center gap-2">
